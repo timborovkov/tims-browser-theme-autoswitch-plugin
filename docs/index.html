@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Architecture</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        line-height: 1.45;
+        color: light-dark(#1c1917, #f5f5f4);
+        background: light-dark(#fafaf9, #1c1917);
+      }
+      body {
+        margin: 0 auto;
+        max-width: 52rem;
+        padding: 1.5rem;
+      }
+      a {
+        color: inherit;
+      }
+      .meta {
+        color: light-dark(#57534e, #a8a29e);
+        font-size: 0.9rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border: 1px solid light-dark(#d6d3d1, #44403c);
+        padding: 0.4rem 0.5rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      code {
+        font-family: ui-monospace, monospace;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#content">Skip to content</a>
+    <main id="content">
+      <h1>Architecture</h1>
+      <p class="meta">
+        kind: architecture · last-updated: 2026-08-17 · tl;dr: policy first, page theming next.
+      </p>
+
+      <h2 id="pipeline">Apply pipeline</h2>
+      <ol>
+        <li>If the origin is disabled, leave the page alone.</li>
+        <li>Resolve desired mode from the global choice, or the OS when that choice is System.</li>
+        <li>Try the site’s real theme (standard CSS/JS, then an app adapter).</li>
+        <li>
+          If that did not match and generate-if-needed is on for this origin, apply a generated
+          theme and badge it.
+        </li>
+      </ol>
+
+      <h2 id="layers">Site layers</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>What the site does</th>
+            <th>What we do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Standard</td>
+            <td>
+              <code>prefers-color-scheme</code>, <code>color-scheme</code>, <code>matchMedia</code>
+            </td>
+            <td>Report the chosen scheme. No badge.</td>
+          </tr>
+          <tr>
+            <td>App-themed</td>
+            <td>Own Light/Dark setting (Clockify)</td>
+            <td>Adapter or class/storage heuristic. No badge.</td>
+          </tr>
+          <tr>
+            <td>No theme</td>
+            <td>Single palette</td>
+            <td>Generated CSS if enabled. Badge unless the user turned badges off.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="chrome">Chrome constraint</h2>
+      <p>
+        A content script cannot assign CSS <code>@media (prefers-color-scheme)</code>. Default path:
+        MAIN-world <code>matchMedia</code> patch, <code>color-scheme</code> on <code>html</code>,
+        stylesheet rewrite. <code>navigator.preferences</code> when present. Debugger emulation
+        stays an advanced opt-in because of the infobar.
+      </p>
+    </main>
+  </body>
+</html>
