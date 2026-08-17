@@ -18,7 +18,7 @@ Load the unpacked Chrome build from `.output/chrome-mv3` after `pnpm build`, or 
 1. Create a focused branch.
 2. Put preference and badge rules in `src/policy/` with tests. Do not fork that logic in the popup.
 3. Add or update user-facing strings in `src/messages.ts`.
-4. Update `README.md` and `TODO.md` in the same change when behavior or limitations move.
+4. Update `README.md` and `TODO.md` in the same change when behavior or limitations move. Remove finished items from `TODO.md`; do not tick them.
 5. Run `pnpm validate` before opening a pull request.
 
 Local and CI gates:
